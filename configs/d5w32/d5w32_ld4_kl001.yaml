@@ -1,0 +1,39 @@
+name: d5w32-l4
+architecture:
+  latent_dim: 4
+  encoder:
+    conv:
+      - {conv_type: strided_3x3,  num_kernels: 32}
+      - {conv_type: strided_3x3,  num_kernels: 64}
+      - {conv_type: strided_2x2,  num_kernels: 128}
+      - {conv_type: strided_2x2,  num_kernels: 256}
+    dense: [16]
+  decoder:
+    dense: [16]
+    deconv:
+      - {conv_type: strided_2x2,  num_kernels: 128}
+      - {conv_type: strided_2x2,  num_kernels: 64}
+      - {conv_type: strided_3x3,  num_kernels: 32}
+    output: {conv_type: strided_3x3,  num_kernels: 1}
+  activation: silu
+  dense_dropout: false
+  input_dim: [1, 180, 360]
+
+training:
+  kl_weight: 0.01
+  annealing: 0
+  optimizer: Adam
+  learning_rate: 0.001
+  batch_size: 128
+  epochs: 200
+  seed: 42
+
+data:
+  dataset: anom_dataset_sequential
+  masking: false
+  masking_fraction: 0.5
+  mask_size: 20
+  num_mask: 5
+  noise: false
+  noise_sigma: 0.1
+  noise_fraction: 0.25

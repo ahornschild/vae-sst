@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vae_sst"
+version = "0.1.0"
+description = "Variational Autoencoder for Sea Surface Temperature"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "xarray",
+    "torch",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyter", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
