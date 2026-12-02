@@ -1,0 +1,21 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# data:
+data/raw/
+data/remapped/
+data/anom_dataset_*/
+data/climatology/
+
+# train runs:
+runs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+
+
+
